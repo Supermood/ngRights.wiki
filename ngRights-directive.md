@@ -1,0 +1,1 @@
+This page presents the different possibilities allowed by the ngRights library.
