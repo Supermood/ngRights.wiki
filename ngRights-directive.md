@@ -33,9 +33,9 @@ One might want to define the policy in the front-end instead of loading it from 
 A smart mix is to define the rules that do not change often on the front-end, and load the rest of rules using an API. This is possible by calling ```setRules``` on the provider while also calling ```setRulesUrl```. In that case, the rules defined in the API will be added to the ngRights ```ruleset```. The rules that are defined by ```setRules``` and that are re-defined by the API will be overridden (API rules have priority).
 
 ## Simple RBAC policies
--Defining booleans for rules is the simplest way to use ngRights, as it does not use the ```subject``` attribute of rules to choose whether or not the rule passes or fails.
+Defining booleans for rules is the simplest way to use ngRights, as it does not use the ```subject``` attribute of rules to choose whether or not the rule passes or fails.
 
--Let's use an example to show how RBAC can be implemented using ngRights. Suppose your website defines three levels of permissions: user, manager, and admin. Say your website is an internal communication tool. Admins run the whole site, and managers have pages to display information to users. A complete rights definition could be:
+Let's use an example to show how RBAC can be implemented using ngRights. Suppose your website defines three levels of permissions: user, manager, and admin. Say your website is an internal communication tool. Admins run the whole site, and managers have pages to display information to users. A complete rights definition could be:
 ```javascript
 function hasAdminRights(subject) { return subject.role === 'admin'; }
 function hasManagerRights(subject) { return hasAdminRights(subject) || subject.role === 'manager'; }
@@ -86,13 +86,13 @@ And then, in the html
 ```
 
 ## ABAC policies
--The example used in RBAC shows how you can simply define rules depending on the subject. Sadly, you might want finer control over hat is happening in your interface. 
+The example used in RBAC shows how you can simply define rules depending on the subject. Sadly, you might want finer control over hat is happening in your interface. 
 
--In the above example (RBAC), any manager will be able to create a post in any page. We do not want that, as every manager has his own page and can create posts only on his page. Of course the back-end does not allow managers to create posts on a page that they on't own. So why is the "Create new post" button displayed on pages that do not belong to the logged in manager ?
+In the above example (RBAC), any manager will be able to create a post in any page. We do not want that, as every manager has his own page and can create posts only on his page. Of course the back-end does not allow managers to create posts on a page that they on't own. So why is the "Create new post" button displayed on pages that do not belong to the logged in manager ?
 
--You could write your logic in the usual way, using the ```ngIf``` directive and writing something like ```ng-if="user.role === 'manager' && page.ownerId === user.id"```, but this forces you to put logic in your html, and your code becomes harder to maintain & ebug.
+You could write your logic in the usual way, using the ```ngIf``` directive and writing something like ```ng-if="user.role === 'manager' && page.ownerId === user.id"```, but this forces you to put logic in your html, and your code becomes harder to maintain & ebug.
 
--This is why ABAC policies are defined, and that is a typical example of when they should be used. So, to fix the above example, we an write:
+This is why ABAC policies are defined, and that is a typical example of when they should be used. So, to fix the above example, we an write:
 ```javascript
 function hasAdminRights(subject) { return subject.role === 'admin'; }
 function hasManagerRights(subject) { return hasAdminRights(subject) || subject.role === 'manager'; }
@@ -134,6 +134,6 @@ And we now need to pass the page object in the html:
 </div>
 ```
 
--That way we can specify that if a manager is on a page that isn't his, he won't be able to see the "Create new post" and "Change age theme" buttons. **Once again, be sure that you don't rely on this and double-check in your back-end.**
+That way we can specify that if a manager is on a page that isn't his, he won't be able to see the "Create new post" and "Change age theme" buttons. **Once again, be sure that you don't rely on this and double-check in your back-end.**
 
 And we just made our HTML simpler by removing logic from it, while creating generic rules that can be easily reused.
