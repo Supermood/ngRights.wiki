@@ -2,10 +2,9 @@
 
 ## Rule definition
 
-A rule is a function that takes a subject and an object, and returns a boolean.
-The boolean returned is ```true``` if the rule is satisfied, ```false``` otherwise.
+A rule is a function that takes a subject and an object, and returns a boolean. The boolean returned is ```true``` if the rule is satisfied, ```false``` otherwise. The signature is:
 ```javascript
-function rule(subject, object)
+function rule(subject, object) : boolean
 ```
 A boolean can replace the function and will act like a function that returns that boolean, as syntactic sugar. 
 
