@@ -134,6 +134,6 @@ And we now need to pass the page object in the html:
 </div>
 ```
 
-That way we can specify that if a manager is on a page that isn't his, he won't be able to see the "Create new post" and "Change age theme" buttons. **Once again, be sure that you don't rely on this and double-check in your back-end.**
+That way we can specify that if a manager is on a page that does not belong to him, he won't be able to see the "Create new post" and "Change page theme" buttons. **Once again, be sure that you don't rely on this and double-check in your back-end.** This creates a nicer interface by ensuring you don't have buttons that, when triggered, will be rejected by your back-end.
 
 And we just made our HTML simpler by removing logic from it, while creating generic rules that can be easily reused.
