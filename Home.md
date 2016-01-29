@@ -2,6 +2,8 @@
 
 ngRights is a library that allows you to easily add feature-toggling, RBAC and ABAC policies to your front-end.
 
+On this page, you will find the [wiki plan](#wiki-plan), how to [quickstart](#quickstart), how to [contribute](#contributing) and the project's [timeline](#timeline).
+
 ## Wiki plan
 * [Installation & Configuration](Installation & Configuration) : how to install & configuration options for ngRights
 * [ngRights directive](ngRights directive) : how to use ```ng-rights```  and implement feature-toggling, RBAC and ABAC
@@ -46,3 +48,8 @@ app.config(['ngRightsProvider', function(ngRightsProvider) {
 You are welcome to contribute in any way you want. Add issues, create pull requests...
 
 Before adding a feature, please add it as an issue so that it can be discussed.
+
+## Timeline
+**2016 / 01 / 31 :** First version of the documentation finished. This will serve as the specification.
+**2016 / 02 / 15 :** Release of a beta of the library
+**2016 / 03 / 01 :** Release of the first version of the library
