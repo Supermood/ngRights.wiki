@@ -1,6 +1,6 @@
 # Using the ng-rights directive
 
-The ngRights library allows you to easily implement RBAC and ABAC policies, as well as feature-toggling.
+The ngRights library allows you to easily implement [feature-toggling](#Feature-toggling), as well as [RBAC](#Simple RBAC policies) and [ABAC](#ABAC policies) policies.
 
 ## Feature-toggling
 Typically, you can use ng-rights to conditionally choose who can view a part of your front-end. This can be used for easily add feature-toggling to your website. Suppose you have a new feature that allows posts to graphically explode on the push of a button. Instead of testing it in a sandboxed environment that could be different from your production environment, you can release the feature and disable it for everyone. Once it's released, you give a different ruleset for the person supposed to test that feature in production. 
@@ -137,4 +137,3 @@ And we now need to pass the page object in the html:
 That way we can specify that if a manager is on a page that isn't his, he won't be able to see the "Create new post" and "Change page theme" buttons. **Once again, be sure that you don't rely on this and double-check in your back-end.**
 
 And we just made our HTML simpler by removing logic from it, while creating generic rules that can be easily reused.
-
