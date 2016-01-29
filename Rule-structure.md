@@ -47,7 +47,7 @@ If a rule is a boolean, then the rule will act like a function that always retur
 
 You are not obliged to define the subject and object parameters for rules, more so if your rules do not depend on object attributes. For example, if you use Role-Based Attribute Control policies, you can use this library using only the subject in your rule definition.
 
-The subject is always generated automatically using the subjectGenerator function defined during the [configuration](Installation & Configuration).
+The subject is always generated automatically using the ```subjectGenerator``` function defined during the [configuration](Installation & Configuration).
 
 When you make use of the object to define a rule, it is expected that you give the object as a parameter like this:
 ```html
