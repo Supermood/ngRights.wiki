@@ -35,4 +35,55 @@ A smart mix is to define the rules that do not change often on the front-end, an
 ## Simple RBAC policies
 Defining booleans for rules is the simplest way to use ngRights, as it does not use the ```subject``` attribute of rules to choose whether or not the rule passes or fails.
 
-Let's use an example to show how RBAC can be implemented using ngRights. 
+Let's use an example to show how RBAC can be implemented using ngRights. Suppose your website defines three levels of permissions: user, manager, and admin. Say your website is an internal communication tool. Admins run the whole site, and managers have pages to display information to users. A complete rights definition could be:
+```javascript
+function hasAdminRights(subject) { return subject.role === 'admin'; }
+function hasManagerRights(subject) { return hasAdminRights(subject) || subject.role === 'manager'; }
+function hasUserRights(subject) { return hasManagerRights(subject) || subject.role === 'user'; }
+var ruleset = {
+  pages: {
+    create: hasAdminRights,      // only admins can create pages
+    list: hasUserRights,         // users can list pages
+    show: hasUserRights,         // users can view pages individually
+    posts: {
+      create: hasManagerRights,  // only managers / admins can create posts
+      list: hasUserRights,       // users can list the posts of a page
+      show: hasUserRights        // users can show posts individually
+    },
+    setTheme: hasManagerRights   // only managers / admins can change the theme of a page
+  },
+  users: {
+    list: hasUserRights,         // users can view the list of all users
+    show: hasUserRights,         // users can view the details of users
+    create: hasAdminRights       // only admins can create new users
+  }
+}
+```
+And then, in the html
+```html
+// /pages
+<div ng-controller="PagesController">
+  <button ng-rights="pages.create" ng-click="createPage()">Create new page</button>
+  <div ng-rights="pages.list" ng-repeat="page in pages">
+    <span ng-rights="!pages.show">{{ page.name }}</span>
+    <a ng-rights="pages.show" href="/page/{{ page.id }}">{{ page.name }}</a>
+  </div>
+</div>
+
+// /page/:pageId
+<div ng-controller="PageController">
+  <button ng-rights="pages.setTheme" ng-click="changeTheme()">Change page theme</button>
+  <button ng-rights="pages.posts.create" ng-click="createPost()">Create new post</button>
+  <div ng-rights="pages.posts.list" ng-repeat="post in posts">
+    <a ng-rights="pages.posts.show" href="/page/{{ page.id }}/posts/{{ post.id }}">{{ post.title }}</a>
+    <span ng-rights="!pages.posts.show">{{ post.title }}</span>
+    <div>
+      {{ post.intro }}
+    </div>
+  </div>
+</div>
+```
+
+## ABAC policies
+The example used in RBAC shows how easy it is 
+
