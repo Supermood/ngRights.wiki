@@ -51,5 +51,7 @@ Before adding a feature, please add it as an issue so that it can be discussed.
 
 ## Timeline
 **2016 / 01 / 31 :** First version of the documentation finished. This will serve as the specification.
+
 **2016 / 02 / 15 :** Release of a beta of the library
+
 **2016 / 03 / 01 :** Release of the first version of the library
