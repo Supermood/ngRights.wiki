@@ -28,8 +28,8 @@ var ruleset = {
   }
 }
 ```
-The created rules are the keys of the nester object, concatenated with the dot (.) character.
-Using the above example, "post.delete" is the name that can be used to refer to the rule defined by 
+The created rules are the keys of the nested object, concatenated with the dot (.) character.
+Using the above example, ```post.delete``` is the name that can be used to refer to the rule defined by 
 ```javascript 
 function (subject, object) { return subject.isAdmin && object.ownerId == subject.id; }
 ```
