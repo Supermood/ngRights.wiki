@@ -34,3 +34,5 @@ A smart mix is to define the rules that do not change often on the front-end, an
 
 ## Simple RBAC policies
 Defining booleans for rules is the simplest way to use ngRights, as it does not use the ```subject``` attribute of rules to choose whether or not the rule passes or fails.
+
+Let's use an example to show how RBAC can be implemented using ngRights. 
