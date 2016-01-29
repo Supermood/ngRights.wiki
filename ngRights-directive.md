@@ -72,6 +72,7 @@ And then, in the html
 
 // /page/:pageId
 <div ng-controller="PageController">
+  <h1>{{ page.title }}</h1>
   <button ng-rights="pages.setTheme" ng-click="changeTheme()">Change page theme</button>
   <button ng-rights="pages.posts.create" ng-click="createPost()">Create new post</button>
   <div ng-rights="pages.posts.list" ng-repeat="post in posts">
@@ -85,5 +86,55 @@ And then, in the html
 ```
 
 ## ABAC policies
-The example used in RBAC shows how easy it is 
+The example used in RBAC shows how you can simply define rules depending on the subject. Sadly, you might want finer control over what is happening in your interface. 
+
+In the above example (RBAC), any manager will be able to create a post in any page. We do not want that, as every manager has his own page and can create posts only on his page. Of course the back-end does not allow managers to create posts on a page that they don't own. So why is the "Create new post" button displayed on pages that do not belong to the logged in manager ?
+
+You could write your logic in the usual way, using the ```ngIf``` directive and writing something like ```ng-if="user.role === 'manager' && page.ownerId === user.id"```, but this forces you to put logic in your html, and your code becomes harder to maintain & debug.
+
+This is why ABAC policies are defined, and that is a typical example of when they should be used. So, to fix the above example, we can write:
+```javascript
+function hasAdminRights(subject) { return subject.role === 'admin'; }
+function hasManagerRights(subject) { return hasAdminRights(subject) || subject.role === 'manager'; }
+function hasUserRights(subject) { return hasManagerRights(subject) || subject.role === 'user'; }
+function hasPageRights(subject, page) { return hasManagerRights(subject) && page.ownerId === page.id; }
+var ruleset = {
+  pages: {
+    create: hasAdminRights,
+    list: hasUserRights,
+    show: hasUserRights,
+    posts: {
+      create: hasPageRights,
+      list: hasUserRights,
+      show: hasUserRights
+    },
+    setTheme: hasPageRights
+  },
+  users: {
+    list: hasUserRights,
+    show: hasUserRights,
+    create: hasAdminRights
+  }
+}
+```
+And we now need to pass the page object in the html:
+```html
+// /page/:pageId
+<div ng-controller="PageController">
+  <h1>{{ page.title }}</h1>
+  <button ng-rights="pages.setTheme(page.createObject())" ng-click="changeTheme()">Change page theme</button>
+  <button ng-rights="pages.posts.create(page.createObject())" ng-click="createPost()">Create new post</button>
+  <div ng-rights="pages.posts.list" ng-repeat="post in posts">
+    <a ng-rights="pages.posts.show" href="/page/{{ page.id }}/posts/{{ post.id }}">{{ post.title }}</a>
+    <span ng-rights="!pages.posts.show">{{ post.title }}</span>
+    <div>
+      {{ post.intro }}
+    </div>
+  </div>
+</div>
+```
+
+That way we can specify that if a manager is on a page that isn't his, he won't be able to see the "Create new post" and "Change page theme" buttons. **Once again, be sure that you don't rely on this and double-check in your back-end.**
+
+And we just made our HTML simpler by removing logic from it, while creating generic rules that can be easily reused.
 
