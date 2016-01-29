@@ -30,12 +30,12 @@ That way, if your back-end is able to generate such a JSON file, you can toggle 
 
 One might want to define the policy in the front-end instead of loading it from a URL, to avoid the overhead of making the request. This, while being more efficient, will force you to create a new release every time you want to update your front-end rules.
 
-A smart mix is to define the rules that do not change often on the front-end, and load the rest of rules using an API. This is possible by calling ```setRules``` on the provider while also calling ```setRulesUrl```. In that case, the rules defined in the API will be added to the ngRights ```ruleset```. The rules that are defined by ```setRules``` and that are re-defined by the API will be verridden (API rules have priority).
+A smart mix is to define the rules that do not change often on the front-end, and load the rest of rules using an API. This is possible by calling ```setRules``` on the provider while also calling ```setRulesUrl```. In that case, the rules defined in the API will be added to the ngRights ```ruleset```. The rules that are defined by ```setRules``` and that are re-defined by the API will be overridden (API rules have priority).
 
 ## Simple RBAC policies
--Defining booleans for rules is the simplest way to use ngRights, as it does not use the ```subject``` attribute of rules to choose hether or not the rule passes or fails.
+-Defining booleans for rules is the simplest way to use ngRights, as it does not use the ```subject``` attribute of rules to choose whether or not the rule passes or fails.
 
--Let's use an example to show how RBAC can be implemented using ngRights. Suppose your website defines three levels of permissions: user, manager, and admin. Say your website is an internal communication tool. Admins run the whole site, and managers have pages to isplay information to users. A complete rights definition could be:
+-Let's use an example to show how RBAC can be implemented using ngRights. Suppose your website defines three levels of permissions: user, manager, and admin. Say your website is an internal communication tool. Admins run the whole site, and managers have pages to display information to users. A complete rights definition could be:
 ```javascript
 function hasAdminRights(subject) { return subject.role === 'admin'; }
 function hasManagerRights(subject) { return hasAdminRights(subject) || subject.role === 'manager'; }
