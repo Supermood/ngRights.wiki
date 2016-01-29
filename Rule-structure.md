@@ -55,7 +55,7 @@ When you make use of the object to define a rule, it is expected that you give t
 ```
 Here, ```myPost``` will be the object given to your ```post.delete``` rule.
 ```javascript
-if (ngRights.rules.post.delete(myPost)) { /* do something */ }
+if (ngRights.ruleset.post.delete(myPost)) { /* do something */ }
 if (ngRights.hasRight("post.delete", myPost)) { /* do something */ }
 ```
 The same can be done in JavaScript, and the two above calls are equivalent. They execute your rule, giving ```myPost``` as the object parameter of your ```post.delete``` rule. 
